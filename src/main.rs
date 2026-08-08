@@ -327,7 +327,7 @@ impl App {
     /// Show a native popup listing every keyboard action.
     fn show_help(&self) {
         let message = concat!(
-            "imagebrowser — keyboard shortcuts\\n\\n",
+            "RustyImageBrowser — keyboard shortcuts\\n\\n",
             "Left / Up            previous image\\n",
             "Right / Down         next image\\n",
             "PageUp / PageDown    jump 10 images\\n",
@@ -341,7 +341,7 @@ impl App {
             "In split view, actions act on the left image.",
         );
         let script = format!(
-            "display dialog \"{message}\" with title \"imagebrowser\" \
+            "display dialog \"{message}\" with title \"RustyImageBrowser\" \
              buttons {{\"OK\"}} default button \"OK\"",
         );
         let result = std::process::Command::new("osascript")
@@ -378,7 +378,7 @@ impl App {
                 let scanning = if self.scanning { "  scanning…" } else { "" };
                 let split = if self.split { "  [split]" } else { "" };
                 format!(
-                    "{}  ({}/{}){}{} — imagebrowser",
+                    "{}  ({}/{}){}{} — RustyImageBrowser",
                     name,
                     self.index + 1,
                     self.files.len(),
@@ -386,8 +386,8 @@ impl App {
                     scanning
                 )
             }
-            None if self.scanning => "scanning… — imagebrowser".to_string(),
-            None => "no images — imagebrowser".to_string(),
+            None if self.scanning => "scanning… — RustyImageBrowser".to_string(),
+            None => "no images — RustyImageBrowser".to_string(),
         };
         w.set_title(&title);
     }
@@ -477,7 +477,7 @@ impl ApplicationHandler<UserEvent> for App {
         if self.window.is_some() {
             return;
         }
-        let attrs = Window::default_attributes().with_title("imagebrowser");
+        let attrs = Window::default_attributes().with_title("RustyImageBrowser");
         let window = Arc::new(event_loop.create_window(attrs).unwrap());
         let context = softbuffer::Context::new(window.clone()).unwrap();
         let surface = softbuffer::Surface::new(&context, window.clone()).unwrap();
@@ -648,7 +648,7 @@ fn main() {
         match arg.as_str() {
             "-r" | "--recursive" => recursive = true,
             "-h" | "--help" => {
-                eprintln!("usage: imagebrowser [-r|--recursive] [DIR]");
+                eprintln!("usage: rustyimagebrowser [-r|--recursive] [DIR]");
                 return;
             }
             _ if dir.is_none() => dir = Some(PathBuf::from(arg)),

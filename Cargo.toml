@@ -1,10 +1,10 @@
 [package]
-name = "imagebrowser"
+name = "rustyimagebrowser"
 version = "0.1.0"
 edition = "2021"
 
 [[bin]]
-name = "imagebrowser"
+name = "rustyimagebrowser"
 path = "src/main.rs"
 
 [dependencies]
