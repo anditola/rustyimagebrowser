@@ -4,6 +4,9 @@ A fast, minimal image browser. Point it at a folder and it shows the first
 image; arrow keys move between images. Decoding and scaling happen on background
 threads with prefetching, so navigation stays responsive even for huge images.
 
+Co-created with [Claude Code](https://claude.com/claude-code), working toward a
+single goal: an ultra-fast, minimal image viewer/browser.
+
 ## Requirements
 
 - [Rust](https://rustup.rs) (stable, edition 2021)
