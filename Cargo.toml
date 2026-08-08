@@ -1,0 +1,26 @@
+[package]
+name = "imagebrowser"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "imagebrowser"
+path = "src/main.rs"
+
+[dependencies]
+winit = "0.30"
+softbuffer = "0.4"
+image = "0.25"
+fast_image_resize = "5"
+crossbeam-channel = "0.5"
+
+# Fast, small binaries with good runtime perf.
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+
+# Decoding is CPU-bound; optimize deps even in dev so debugging isn't painful.
+[profile.dev.package."*"]
+opt-level = 3
